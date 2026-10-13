@@ -7,6 +7,733 @@
     <script src="tailwind.config.js"></script>
     <title>Tailwind + Flowbite</title>
 </head>
+  <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Barangay Request System</title>
+
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- Flowbite -->
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css" rel="stylesheet">
+
+
+    <!-- Your CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="bg-gray-100">
+
+
+<!-- SIDEBAR -->
+
+<aside id="sidebar"
+
+    class="fixed top-0 left-0 z-40 w-64 h-screen bg-green-800">
+
+
+    <div class="px-6 py-6">
+
+        <h1 class="text-xl font-bold text-white">
+
+            Barangay System
+
+        </h1>
+
+        <p class="text-green-200 text-sm">
+
+            Request Services
+
+        </p>
+
+    </div>
+
+
+    <nav class="px-3 space-y-2">
+
+
+        <button onclick="showPage('dashboard')"
+
+            class="menu-btn">
+
+            🏠 Dashboard
+
+        </button>
+
+
+        <button onclick="showPage('request')"
+
+            class="menu-btn">
+
+            📝 Request Service
+
+        </button>
+
+
+        <button onclick="showPage('requests')"
+
+            class="menu-btn">
+
+            📋 My Requests
+
+        </button>
+
+
+        <button onclick="showPage('profile')"
+
+            class="menu-btn">
+
+            👤 Profile
+
+        </button>
+
+
+        <button onclick="showPage('settings')"
+
+            class="menu-btn">
+
+            ⚙️ Settings
+
+        </button>
+
+
+        <button onclick="logout()"
+
+            class="menu-btn text-red-200">
+
+            🚪 Logout
+
+        </button>
+
+
+    </nav>
+
+</aside>
+
+
+
+<!-- MAIN -->
+
+<div class="ml-64">
+
+
+    <!-- NAVBAR -->
+
+    <nav class="bg-white border-b border-gray-200 px-6 py-4">
+
+        <div class="flex justify-between items-center">
+
+
+            <h2 id="pageTitle"
+
+                class="text-2xl font-bold text-gray-800">
+
+                Dashboard
+
+            </h2>
+
+
+            <div class="flex items-center gap-3">
+
+                <div class="text-right">
+
+                    <p class="font-semibold">Juan Dela Cruz</p>
+
+                    <p class="text-sm text-gray-500">
+
+                        Resident
+
+                    </p>
+
+                </div>
+
+
+                <div class="profile-circle">
+
+                    JD
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- PAGE CONTENT -->
+
+    <main class="p-6">
+
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page">
+
+
+            <div class="mb-6">
+
+                <h3 class="text-2xl font-bold">
+
+                    Welcome, Juan!
+
+                </h3>
+
+
+                <p class="text-gray-500">
+
+                    Manage your barangay documents and requests.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- STATISTICS -->
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8">
+
+
+                <div class="stat-card">
+
+                    <p>Total Requests</p>
+
+                    <h2 id="totalRequests">3</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Pending</p>
+
+                    <h2 id="pendingRequests">1</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Processing</p>
+
+                    <h2 id="processingRequests">1</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p>Approved</p>
+
+                    <h2 id="approvedRequests">1</h2>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SERVICES -->
+
+            <h3 class="text-xl font-bold mb-4">
+
+                Available Services
+
+            </h3>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">📄</div>
+
+
+                    <h4>Barangay Clearance</h4>
+
+
+                    <p>
+
+                        Request a barangay clearance document.
+
+                    </p>
+
+
+                    <button onclick="openRequest('Barangay Clearance')"
+
+                        class="service-btn">
+
+                        Request
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">🏠</div>
+
+
+                    <h4>Certificate of Residency</h4>
+
+
+                    <p>
+
+                        Request proof of residency.
+
+                    </p>
+
+
+                    <button onclick="openRequest('Certificate of Residency')"
+
+                        class="service-btn">
+
+                        Request
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">📑</div>
+
+
+                    <h4>Certificate of Indigency</h4>
+
+
+                    <p>
+
+                        Request a certificate of indigency.
+
+                    </p>
+
+
+                    <button onclick="openRequest('Certificate of Indigency')"
+
+                        class="service-btn">
+
+                        Request
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+
+        <!-- REQUEST SERVICE -->
+
+        <section id="request" class="page hidden">
+
+
+            <div class="bg-white rounded-lg shadow p-6">
+
+
+                <h3 class="text-xl font-bold mb-6">
+
+                    Request a Service
+
+                </h3>
+
+
+                <form onsubmit="submitRequest(event)">
+
+
+                    <div class="mb-5">
+
+
+                        <label class="form-label">
+
+                            Select Service
+
+                        </label>
+
+
+                        <select id="service"
+
+                            class="form-input"
+
+                            required>
+
+
+                            <option value="">
+
+                                Select a service
+
+                            </option>
+
+
+                            <option>
+
+                                Barangay Clearance
+
+                            </option>
+
+
+                            <option>
+
+                                Certificate of Residency
+
+                            </option>
+
+
+                            <option>
+
+                                Certificate of Indigency
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <div class="mb-5">
+
+
+                        <label class="form-label">
+
+                            Full Name
+
+                        </label>
+
+
+                        <input
+
+                            id="fullName"
+
+                            type="text"
+
+                            class="form-input"
+
+                            value="Juan Dela Cruz"
+
+                            required>
+
+
+                    </div>
+
+
+
+                    <div class="mb-5">
+
+
+                        <label class="form-label">
+
+                            Purpose
+
+                        </label>
+
+
+                        <textarea
+
+                            id="purpose"
+
+                            rows="4"
+
+                            class="form-input"
+
+                            placeholder="Enter the purpose of your request..."
+
+                            required></textarea>
+
+
+                    </div>
+
+
+
+                    <button type="submit"
+
+                        class="submit-btn">
+
+                        Submit Request
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </section>
+
+
+
+
+        <!-- MY REQUESTS -->
+
+        <section id="requests" class="page hidden">
+
+
+            <div class="bg-white rounded-lg shadow">
+
+
+                <div class="p-6 border-b">
+
+                    <h3 class="text-xl font-bold">
+
+                        My Requests
+
+                    </h3>
+
+                </div>
+
+
+                <div class="overflow-x-auto">
+
+
+                    <table class="w-full text-sm text-left">
+
+
+                        <thead class="bg-gray-100">
+
+
+                            <tr>
+
+                                <th class="table-head">
+
+                                    Request ID
+
+                                </th>
+
+
+                                <th class="table-head">
+
+                                    Service
+
+                                </th>
+
+
+                                <th class="table-head">
+
+                                    Date
+
+                                </th>
+
+
+                                <th class="table-head">
+
+                                    Status
+
+                                </th>
+
+                            </tr>
+
+
+                        </thead>
+
+
+                        <tbody id="requestTable">
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+
+        <!-- PROFILE -->
+
+        <section id="profile" class="page hidden">
+
+
+            <div class="bg-white rounded-lg shadow p-6">
+
+
+                <h3 class="text-xl font-bold mb-6">
+
+                    My Profile
+
+                </h3>
+
+
+                <div class="profile-box">
+
+
+                    <div class="profile-large">
+
+                        JD
+
+                    </div>
+
+
+                    <div>
+
+                        <h4 class="text-xl font-bold">
+
+                            Juan Dela Cruz
+
+                        </h4>
+
+
+                        <p class="text-gray-500">
+
+                            Barangay Resident
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <hr class="my-6">
+
+
+                <p>
+
+                    <strong>Address:</strong>
+
+                    Barangay Sample, Occidental Mindoro
+
+                </p>
+
+
+                <p class="mt-3">
+
+                    <strong>Email:</strong>
+
+                    juan@example.com
+
+                </p>
+
+
+                <p class="mt-3">
+
+                    <strong>Contact:</strong>
+
+                    09123456789
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+
+
+        <!-- SETTINGS -->
+
+        <section id="settings" class="page hidden">
+
+
+            <div class="bg-white rounded-lg shadow p-6">
+
+
+                <h3 class="text-xl font-bold mb-6">
+
+                    Settings
+
+                </h3>
+
+
+                <label class="form-label">
+
+                    Notification Settings
+
+                </label>
+
+
+                <div class="flex items-center gap-3 mb-6">
+
+
+                    <input
+
+                        type="checkbox"
+
+                        id="notifications"
+
+                        checked>
+
+
+                    <label>
+
+                        Enable request notifications
+
+                    </label>
+
+
+                </div>
+
+
+                <button onclick="saveSettings()"
+
+                    class="submit-btn">
+
+                    Save Settings
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- FLOWBITE -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
+
+
+<!-- YOUR JAVASCRIPT -->
+
+<script src="script.js"></script>
+
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.1.1/flowbite.min.js"></script>
