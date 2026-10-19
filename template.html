@@ -1,741 +1,743 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="tailwind.config.js"></script>
-    <title>Tailwind + Flowbite</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barangay Request System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f7f3;
+    color: #1f2937;
+}
+
+.hidden { display: none !important; }
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 15px;
+}
+
+.primary {
+    background: #15803d;
+    color: white;
+}
+
+.primary:hover { background: #166534; }
+.full { width: 100%; }
+
+/* =========================
+   CODE-MADE BARANGAY LOGO
+========================= */
+
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-shield {
+    width: 62px;
+    height: 70px;
+    flex-shrink: 0;
+}
+
+.logo-text strong {
+    display: block;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.logo-text small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+.login-logo {
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.login-logo .logo-text {
+    color: #166534;
+    text-align: left;
+}
+
+.login-logo .logo-text strong {
+    font-size: 19px;
+}
+
+.sidebar-logo {
+    margin-bottom: 12px;
+}
+
+.sidebar-logo .logo-shield {
+    width: 49px;
+    height: 56px;
+}
+
+.sidebar-logo .logo-text strong {
+    font-size: 15px;
+}
+
+.sidebar-logo .logo-text small {
+    color: #dcfce7;
+    font-size: 10px;
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar-brand .logo-shield {
+    width: 44px;
+    height: 50px;
+}
+
+.topbar-brand strong {
+    color: #166534;
+    line-height: 1.5;
+}
+
+.topbar-brand p {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* LOGIN */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #14532d, #22c55e);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px #0002;
+}
+
+.login-box h1 {
+    color: #166534;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.field { margin-bottom: 16px; }
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* DASHBOARD LAYOUT */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #166534;
+    color: white;
+    padding: 22px 15px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 { margin-bottom: 6px; }
+
+.subtitle {
+    color: #dcfce7;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 8px;
+    color: white;
+    background: transparent;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: #15803d;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    background: white;
+    padding: 18px 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.content { padding: 25px; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+.section-title {
+    color: #166534;
+    margin-bottom: 18px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card, .panel, .service {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px #0000000b;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.number {
+    color: #166534;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.service {
+    margin-bottom: 0;
+    border: 1px solid #dcfce7;
+}
+
+.service h3 {
+    color: #166534;
+    margin-bottom: 10px;
+}
+
+.service p {
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.span-2 { grid-column: 1 / -1; }
+
+.note {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.preview {
+    max-width: 100%;
+    max-height: 280px;
+    margin-top: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+/* REQUEST TABLE */
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+th {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pending {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.approved {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.result-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #f0fdf4;
+    overflow-wrap: anywhere;
+}
+
+.step {
+    border-left: 4px solid #16a34a;
+    padding: 4px 0 4px 15px;
+    margin-bottom: 23px;
+}
+
+.step h3 {
+    color: #166534;
+    margin-bottom: 8px;
+}
+
+.step p {
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.step-number {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+#toast {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    max-width: 350px;
+    background: #166534;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 800px) {
+    .layout { display: block; }
+    .sidebar { width: 100%; }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .nav-button { margin: 0; }
+    .cards { grid-template-columns: 1fr; }
+    .content { padding: 15px; }
+}
+
+@media (max-width: 500px) {
+    .form-grid, .services { grid-template-columns: 1fr; }
+    .span-2 { grid-column: auto; }
+    .login-box { padding: 22px; }
+    .topbar { padding: 15px; }
+    .topbar-brand strong { font-size: 14px; }
+}
+</style>
 </head>
-  <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-    <title>Barangay Request System</title>
-
-
-    <!-- Tailwind CSS -->
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-
-    <!-- Flowbite -->
-
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css" rel="stylesheet">
-
-
-    <!-- Your CSS -->
-
-    <link rel="stylesheet" href="style.css">
-
-</head>
-
-
-<body class="bg-gray-100">
-
-
-<!-- SIDEBAR -->
-
-<aside id="sidebar"
-
-    class="fixed top-0 left-0 z-40 w-64 h-screen bg-green-800">
-
-
-    <div class="px-6 py-6">
-
-        <h1 class="text-xl font-bold text-white">
-
-            Barangay System
-
-        </h1>
-
-        <p class="text-green-200 text-sm">
-
-            Request Services
-
-        </p>
-
-    </div>
-
-
-    <nav class="px-3 space-y-2">
-
-
-        <button onclick="showPage('dashboard')"
-
-            class="menu-btn">
-
-            🏠 Dashboard
-
-        </button>
-
-
-        <button onclick="showPage('request')"
-
-            class="menu-btn">
-
-            📝 Request Service
-
-        </button>
-
-
-        <button onclick="showPage('requests')"
-
-            class="menu-btn">
-
-            📋 My Requests
-
-        </button>
-
-
-        <button onclick="showPage('profile')"
-
-            class="menu-btn">
-
-            👤 Profile
-
-        </button>
-
-
-        <button onclick="showPage('settings')"
-
-            class="menu-btn">
-
-            ⚙️ Settings
-
-        </button>
-
-
-        <button onclick="logout()"
-
-            class="menu-btn text-red-200">
-
-            🚪 Logout
-
-        </button>
-
-
-    </nav>
-
-</aside>
-
-
-
-<!-- MAIN -->
-
-<div class="ml-64">
-
-
-    <!-- NAVBAR -->
-
-    <nav class="bg-white border-b border-gray-200 px-6 py-4">
-
-        <div class="flex justify-between items-center">
-
-
-            <h2 id="pageTitle"
-
-                class="text-2xl font-bold text-gray-800">
-
-                Dashboard
-
-            </h2>
-
-
-            <div class="flex items-center gap-3">
-
-                <div class="text-right">
-
-                    <p class="font-semibold">Juan Dela Cruz</p>
-
-                    <p class="text-sm text-gray-500">
-
-                        Resident
-
-                    </p>
-
-                </div>
-
-
-                <div class="profile-circle">
-
-                    JD
-
-                </div>
-
+<body>
+
+<!-- REUSABLE LOGO:
+     This SVG is drawn using code, not an image file. -->
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="login-page">
+    <div class="login-box">
+
+        <div class="logo-wrap login-logo">
+            <svg class="logo-shield" viewBox="0 0 100 115"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-label="Barangay shield logo">
+                <path d="M50 4 L92 19 L87 70
+                         Q78 94 50 109
+                         Q22 94 13 70 L8 19 Z"
+                      fill="#166534" stroke="#14532d" stroke-width="4"/>
+                <path d="M50 12 L84 24 L80 68
+                         Q72 87 50 100
+                         Q28 87 20 68 L16 24 Z"
+                      fill="#f0fdf4" stroke="#ffffff" stroke-width="2"/>
+                <path d="M25 64 H75 V78 H25 Z"
+                      fill="#166534"/>
+                <path d="M32 64 V43 H68 V64"
+                      fill="#22c55e" stroke="#166534" stroke-width="2"/>
+                <path d="M26 43 L50 25 L74 43 Z"
+                      fill="#166534"/>
+                <rect x="45" y="49" width="10" height="15" fill="#ffffff"/>
+                <rect x="36" y="49" width="5" height="8" fill="#ffffff"/>
+                <rect x="59" y="49" width="5" height="8" fill="#ffffff"/>
+                <path d="M22 83 H78" stroke="#166534" stroke-width="3"/>
+            </svg>
+
+            <div class="logo-text">
+                <strong>BARANGAY</strong>
+                <strong>SERVICES</strong>
+                <small>CLEARANCE & CERTIFICATES</small>
             </div>
-
-
         </div>
 
-    </nav>
+        <h1>Barangay Services</h1>
+        <p class="intro">Clearance and Certificate Request System</p>
 
-
-
-    <!-- PAGE CONTENT -->
-
-    <main class="p-6">
-
-
-
-        <!-- DASHBOARD -->
-
-        <section id="dashboard" class="page">
-
-
-            <div class="mb-6">
-
-                <h3 class="text-2xl font-bold">
-
-                    Welcome, Juan!
-
-                </h3>
-
-
-                <p class="text-gray-500">
-
-                    Manage your barangay documents and requests.
-
-                </p>
-
+        <form id="loginForm">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" required
+                       placeholder="Enter username" autocomplete="username">
             </div>
 
-
-
-            <!-- STATISTICS -->
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8">
-
-
-                <div class="stat-card">
-
-                    <p>Total Requests</p>
-
-                    <h2 id="totalRequests">3</h2>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <p>Pending</p>
-
-                    <h2 id="pendingRequests">1</h2>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <p>Processing</p>
-
-                    <h2 id="processingRequests">1</h2>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <p>Approved</p>
-
-                    <h2 id="approvedRequests">1</h2>
-
-                </div>
-
-
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" required
+                       placeholder="Enter password" autocomplete="current-password">
             </div>
 
+            <button class="primary full" type="submit">Login</button>
+        </form>
 
+        <p style="text-align:center; margin-top:18px; font-size:13px;">
+            Demo account: admin / admin123
+        </p>
+    </div>
+</section>
 
-            <!-- SERVICES -->
+<!-- MAIN APPLICATION -->
 
-            <h3 class="text-xl font-bold mb-4">
+<div id="app" class="layout hidden">
 
-                Available Services
+    <aside class="sidebar">
 
-            </h3>
+        <!-- LOGO ON DASHBOARD SIDEBAR -->
+        <div class="logo-wrap sidebar-logo">
+            <svg class="logo-shield" viewBox="0 0 100 115"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-label="Barangay shield logo">
+                <path d="M50 4 L92 19 L87 70
+                         Q78 94 50 109
+                         Q22 94 13 70 L8 19 Z"
+                      fill="#f0fdf4" stroke="#bbf7d0" stroke-width="4"/>
+                <path d="M50 12 L84 24 L80 68
+                         Q72 87 50 100
+                         Q28 87 20 68 L16 24 Z"
+                      fill="#166534"/>
+                <path d="M25 64 H75 V78 H25 Z" fill="#f0fdf4"/>
+                <path d="M32 64 V43 H68 V64"
+                      fill="#22c55e" stroke="#f0fdf4" stroke-width="2"/>
+                <path d="M26 43 L50 25 L74 43 Z" fill="#f0fdf4"/>
+                <rect x="45" y="49" width="10" height="15" fill="#166534"/>
+                <rect x="36" y="49" width="5" height="8" fill="#166534"/>
+                <rect x="59" y="49" width="5" height="8" fill="#166534"/>
+                <path d="M22 83 H78" stroke="#f0fdf4" stroke-width="3"/>
+            </svg>
 
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-
-                <div class="service-card">
-
-                    <div class="service-icon">📄</div>
-
-
-                    <h4>Barangay Clearance</h4>
-
-
-                    <p>
-
-                        Request a barangay clearance document.
-
-                    </p>
-
-
-                    <button onclick="openRequest('Barangay Clearance')"
-
-                        class="service-btn">
-
-                        Request
-
-                    </button>
-
-                </div>
-
-
-
-                <div class="service-card">
-
-                    <div class="service-icon">🏠</div>
-
-
-                    <h4>Certificate of Residency</h4>
-
-
-                    <p>
-
-                        Request proof of residency.
-
-                    </p>
-
-
-                    <button onclick="openRequest('Certificate of Residency')"
-
-                        class="service-btn">
-
-                        Request
-
-                    </button>
-
-                </div>
-
-
-
-                <div class="service-card">
-
-                    <div class="service-icon">📑</div>
-
-
-                    <h4>Certificate of Indigency</h4>
-
-
-                    <p>
-
-                        Request a certificate of indigency.
-
-                    </p>
-
-
-                    <button onclick="openRequest('Certificate of Indigency')"
-
-                        class="service-btn">
-
-                        Request
-
-                    </button>
-
-                </div>
-
-
+            <div class="logo-text">
+                <strong>BARANGAY</strong>
+                <strong>SERVICES</strong>
+                <small>REQUEST SYSTEM</small>
             </div>
+        </div>
 
+        <h2>Barangay System</h2>
+        <p class="subtitle">Request Services</p>
 
-        </section>
+        <nav>
+            <button class="nav-button active" data-page="dashboard">Dashboard</button>
+            <button class="nav-button" data-page="services">Certificate Services</button>
+            <button class="nav-button" data-page="request">Request Certificate</button>
+            <button class="nav-button" data-page="records">Request Records</button>
+            <button class="nav-button" data-page="result">Check Result</button>
+            <button class="nav-button" data-page="announcement">Announcement Image</button>
+            <button class="nav-button" id="logoutButton">Logout</button>
+        </nav>
+    </aside>
 
+    <main class="main">
 
+        <!-- LOGO IN DASHBOARD HEADER -->
+        <header class="topbar">
+            <div class="topbar-brand">
+                <svg class="logo-shield" viewBox="0 0 100 115"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img" aria-label="Barangay shield logo">
+                    <path d="M50 4 L92 19 L87 70
+                             Q78 94 50 109
+                             Q22 94 13 70 L8 19 Z"
+                          fill="#166534" stroke="#14532d" stroke-width="4"/>
+                    <path d="M50 12 L84 24 L80 68
+                             Q72 87 50 100
+                             Q28 87 20 68 L16 24 Z"
+                          fill="#f0fdf4"/>
+                    <path d="M25 64 H75 V78 H25 Z" fill="#166534"/>
+                    <path d="M32 64 V43 H68 V64"
+                          fill="#22c55e" stroke="#166534" stroke-width="2"/>
+                    <path d="M26 43 L50 25 L74 43 Z" fill="#166534"/>
+                    <rect x="45" y="49" width="10" height="15" fill="#ffffff"/>
+                    <rect x="36" y="49" width="5" height="8" fill="#ffffff"/>
+                    <rect x="59" y="49" width="5" height="8" fill="#ffffff"/>
+                    <path d="M22 83 H78" stroke="#166534" stroke-width="3"/>
+                </svg>
 
+                <div>
+                    <strong>Barangay Clearance and Certificate Request System</strong>
+                    <p>Welcome to Barangay Services</p>
+                </div>
+            </div>
+        </header>
 
-        <!-- REQUEST SERVICE -->
+        <div class="content">
 
-        <section id="request" class="page hidden">
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active">
+                <h2 class="section-title">Dashboard</h2>
 
-
-            <div class="bg-white rounded-lg shadow p-6">
-
-
-                <h3 class="text-xl font-bold mb-6">
-
-                    Request a Service
-
-                </h3>
-
-
-                <form onsubmit="submitRequest(event)">
-
-
-                    <div class="mb-5">
-
-
-                        <label class="form-label">
-
-                            Select Service
-
-                        </label>
-
-
-                        <select id="service"
-
-                            class="form-input"
-
-                            required>
-
-
-                            <option value="">
-
-                                Select a service
-
-                            </option>
-
-
-                            <option>
-
-                                Barangay Clearance
-
-                            </option>
-
-
-                            <option>
-
-                                Certificate of Residency
-
-                            </option>
-
-
-                            <option>
-
-                                Certificate of Indigency
-
-                            </option>
-
-
-                        </select>
-
-
+                <div class="cards">
+                    <div class="card">
+                        <h3>Total Requests</h3>
+                        <div id="totalCount" class="number">0</div>
                     </div>
 
-
-
-                    <div class="mb-5">
-
-
-                        <label class="form-label">
-
-                            Full Name
-
-                        </label>
-
-
-                        <input
-
-                            id="fullName"
-
-                            type="text"
-
-                            class="form-input"
-
-                            value="Juan Dela Cruz"
-
-                            required>
-
-
+                    <div class="card">
+                        <h3>Pending Requests</h3>
+                        <div id="pendingCount" class="number">0</div>
                     </div>
 
-
-
-                    <div class="mb-5">
-
-
-                        <label class="form-label">
-
-                            Purpose
-
-                        </label>
-
-
-                        <textarea
-
-                            id="purpose"
-
-                            rows="4"
-
-                            class="form-input"
-
-                            placeholder="Enter the purpose of your request..."
-
-                            required></textarea>
-
-
+                    <div class="card">
+                        <h3>Approved Requests</h3>
+                        <div id="approvedCount" class="number">0</div>
                     </div>
+                </div>
 
+                <div class="panel">
+                    <h2 style="color:#166534; margin-bottom:10px;">
+                        Welcome to Barangay Services!
+                    </h2>
 
+                    <p style="line-height:1.6; margin-bottom:15px;">
+                        Apply for barangay clearance and certificates online.
+                        Follow the steps below to complete your request.
+                    </p>
 
-                    <button type="submit"
-
-                        class="submit-btn">
-
-                        Submit Request
-
+                    <button class="primary" data-goto="request">
+                        Start a Request
                     </button>
+                </div>
 
+                <div class="panel">
+                    <h2 style="color:#166534; margin-bottom:10px;">
+                        How to Request a Certificate
+                    </h2>
 
-                </form>
+                    <p style="color:#64748b; margin-bottom:24px;">
+                        Follow these five easy steps.
+                    </p>
 
+                    <div class="step">
+                        <h3><span class="step-number">1</span>Choose a Certificate</h3>
+                        <p>
+                            Choose Barangay Clearance, Certificate of Residency,
+                            Certificate of Indigency, or Certificate of Good Moral.
+                        </p>
+                        <button class="primary" data-goto="services">View Services</button>
+                    </div>
 
-            </div>
+                    <div class="step">
+                        <h3><span class="step-number">2</span>Fill Out the Request Form</h3>
+                        <p>
+                            Enter your name, date of birth, address, contact
+                            number, certificate type, and purpose.
+                        </p>
+                        <button class="primary" data-goto="request">Open Request Form</button>
+                    </div>
 
+                    <div class="step">
+                        <h3><span class="step-number">3</span>Upload Your Birth Certificate</h3>
+                        <p>
+                            Upload a clear image or PDF of your birth certificate.
+                            The maximum file size is 5 MB.
+                        </p>
+                        <button class="primary" data-goto="request">Upload Document</button>
+                    </div>
 
-        </section>
+                    <div class="step">
+                        <h3><span class="step-number">4</span>Submit Your Request</h3>
+                        <p>
+                            Review your details and submit the form. Save your
+                            request number displayed after submission.
+                        </p>
+                        <button class="primary" data-goto="request">Submit Request</button>
+                    </div>
 
+                    <div class="step">
+                        <h3><span class="step-number">5</span>Check Your Request Status</h3>
+                        <p>
+                            Enter your request number on the Check Result page
+                            to see your request status.
+                        </p>
+                        <button class="primary" data-goto="result">Check Result</button>
+                    </div>
 
+                    <div class="note">
+                        <strong>Important:</strong>
+                        This is a school demonstration. Approval is simulated
+                        after five seconds. Actual requests must be reviewed
+                        and approved by authorized barangay officials.
+                    </div>
+                </div>
 
-
-        <!-- MY REQUESTS -->
-
-        <section id="requests" class="page hidden">
-
-
-            <div class="bg-white rounded-lg shadow">
-
-
-                <div class="p-6 border-b">
-
-                    <h3 class="text-xl font-bold">
-
-                        My Requests
-
+                <div class="panel">
+                    <h3 style="color:#166534; margin-bottom:12px;">
+                        Barangay Announcement
                     </h3>
 
+                    <p id="noAnnouncement">No announcement image uploaded yet.</p>
+
+                    <img id="dashboardAnnouncement"
+                         class="preview hidden"
+                         alt="Barangay announcement">
                 </div>
+            </section>
 
+            <!-- CERTIFICATE SERVICES -->
+            <section id="services" class="page">
+                <h2 class="section-title">Certificate Services</h2>
 
-                <div class="overflow-x-auto">
-
-
-                    <table class="w-full text-sm text-left">
-
-
-                        <thead class="bg-gray-100">
-
-
-                            <tr>
-
-                                <th class="table-head">
-
-                                    Request ID
-
-                                </th>
-
-
-                                <th class="table-head">
-
-                                    Service
-
-                                </th>
-
-
-                                <th class="table-head">
-
-                                    Date
-
-                                </th>
-
-
-                                <th class="table-head">
-
-                                    Status
-
-                                </th>
-
-                            </tr>
-
-
-                        </thead>
-
-
-                        <tbody id="requestTable">
-
-
-                        </tbody>
-
-
-                    </table>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-
-
-        <!-- PROFILE -->
-
-        <section id="profile" class="page hidden">
-
-
-            <div class="bg-white rounded-lg shadow p-6">
-
-
-                <h3 class="text-xl font-bold mb-6">
-
-                    My Profile
-
-                </h3>
-
-
-                <div class="profile-box">
-
-
-                    <div class="profile-large">
-
-                        JD
-
+                <div class="services">
+                    <div class="service">
+                        <h3>Barangay Clearance</h3>
+                        <p>For employment, business, and other official purposes.</p>
+                        <button class="primary choose-service" data-type="Barangay Clearance">
+                            Request Clearance
+                        </button>
                     </div>
 
-
-                    <div>
-
-                        <h4 class="text-xl font-bold">
-
-                            Juan Dela Cruz
-
-                        </h4>
-
-
-                        <p class="text-gray-500">
-
-                            Barangay Resident
-
-                        </p>
-
+                    <div class="service">
+                        <h3>Certificate of Residency</h3>
+                        <p>Proof that you reside in the barangay.</p>
+                        <button class="primary choose-service" data-type="Certificate of Residency">
+                            Request Certificate
+                        </button>
                     </div>
 
+                    <div class="service">
+                        <h3>Certificate of Indigency</h3>
+                        <p>For eligible residents who need proof of indigency.</p>
+                        <button class="primary choose-service" data-type="Certificate of Indigency">
+                            Request Certificate
+                        </button>
+                    </div>
 
+                    <div class="service">
+                        <h3>Certificate of Good Moral</h3>
+                        <p>For school, employment, and other accepted purposes.</p>
+                        <button class="primary choose-service" data-type="Certificate of Good Moral">
+                            Request Certificate
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REQUEST FORM -->
+            <section id="request" class="page">
+                <h2 class="section-title">Request a Certificate</h2>
+
+                <div class="note">
+                    Fill in all required fields. Attach the supporting document
+                    requested by your barangay.
                 </div>
 
-
-                <hr class="my-6">
-
-
-                <p>
-
-                    <strong>Address:</strong>
-
-                    Barangay Sample, Occidental Mindoro
-
-                </p>
-
-
-                <p class="mt-3">
-
-                    <strong>Email:</strong>
-
-                    juan@example.com
-
-                </p>
-
-
-                <p class="mt-3">
-
-                    <strong>Contact:</strong>
-
-                    09123456789
-
-                </p>
-
-
-            </div>
-
-
-        </section>
-
-
-
-
-        <!-- SETTINGS -->
-
-        <section id="settings" class="page hidden">
-
-
-            <div class="bg-white rounded-lg shadow p-6">
-
-
-                <h3 class="text-xl font-bold mb-6">
-
-                    Settings
-
-                </h3>
-
-
-                <label class="form-label">
-
-                    Notification Settings
-
-                </label>
-
-
-                <div class="flex items-center gap-3 mb-6">
-
-
-                    <input
-
-                        type="checkbox"
-
-                        id="notifications"
-
-                        checked>
-
-
-                    <label>
-
-                        Enable request notifications
-
-                    </label>
-
-
-                </div>
-
-
-                <button onclick="saveSettings()"
-
-                    class="submit-btn">
-
-                    Save Settings
-
-                </button>
-
-
-            </div>
-
-
-        </section>
-
-
-    </main>
-
-
-</div>
-
-
-
-<!-- FLOWBITE -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
-
-
-<!-- YOUR JAVASCRIPT -->
-
-<script src="script.js"></script>
-
-
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.1.1/flowbite.min.js"></script>
-</body>
-</html>
+                <div class="panel">
+                   
