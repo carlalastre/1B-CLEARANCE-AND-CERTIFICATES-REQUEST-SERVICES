@@ -818,4 +818,384 @@ th {
                     </table>  
                 </div>  
             </div>  
+        </section>          
+
+<!-- CHECK RESULT -->  
+        <section id="result" class="page">  
+            <h2 class="section-title">Check Request Result</h2>  
+
+            <div class="panel">  
+                <p style="margin-bottom:15px;">  
+                    Enter your request number to check your certificate request.  
+                </p>  
+
+                <form id="resultForm">  
+                    <div class="field">  
+                        <label for="searchRequest">Request Number</label>  
+                        <input id="searchRequest" required  
+                               placeholder="Example: BRG-123456">  
+                    </div>  
+
+                    <button class="primary" type="submit">Check Status</button>  
+                </form>  
+
+                <div id="resultDisplay" class="result-box hidden"></div>  
+            </div>  
         </section>  
+
+        <!-- ANNOUNCEMENT IMAGE -->  
+        <section id="announcement" class="page">  
+            <h2 class="section-title">Announcement Image</h2>  
+
+            <div class="panel">  
+                <p style="margin-bottom:15px;">  
+                    Upload an image to display in the dashboard announcement section.  
+                </p>  
+
+                <div class="field">  
+                    <label for="announcementFile">Choose Image</label>  
+                    <input id="announcementFile" type="file" accept="image/*">  
+                </div>  
+
+                <button class="primary" id="uploadAnnouncement" type="button">  
+                    Display Announcement Image  
+                </button>  
+
+                <img id="announcementPreview"  
+                     class="preview hidden"  
+                     alt="Announcement preview">  
+            </div>  
+        </section>  
+
+    </div>  
+</main>
+
+</div> <div id="toast" role="status"></div> <script>  
+const loginPage = document.getElementById("loginPage");  
+const app = document.getElementById("app");  
+  
+let requests = [];  
+let requestCounter = 1;  
+let announcementURL = null;  
+let documentURL = null;  
+let toastTimer = null;  
+  
+function showToast(message) {  
+    const toast = document.getElementById("toast");  
+    toast.textContent = message;  
+    toast.style.display = "block";  
+  
+    clearTimeout(toastTimer);  
+  
+    toastTimer = setTimeout(() => {  
+        toast.style.display = "none";  
+    }, 3500);  
+}  
+  
+function showPage(pageId) {  
+    document.querySelectorAll(".page").forEach(page => {  
+        page.classList.remove("active");  
+    });  
+  
+    const page = document.getElementById(pageId);  
+  
+    if (page) {  
+        page.classList.add("active");  
+    }  
+  
+    document.querySelectorAll("[data-page]").forEach(button => {  
+        button.classList.toggle("active", button.dataset.page === pageId);  
+    });  
+  
+    window.scrollTo({ top: 0, behavior: "smooth" });  
+}  
+  
+/* LOGIN */  
+  
+document.getElementById("loginForm").addEventListener("submit", function(event) {  
+    event.preventDefault();  
+  
+    const username = document.getElementById("username").value.trim();  
+    const password = document.getElementById("password").value;  
+  
+    if (username === "admin" && password === "admin123") {  
+        loginPage.classList.add("hidden");  
+        app.classList.remove("hidden");  
+  
+        showPage("dashboard");  
+        showToast("Login successful. Welcome to Barangay Services!");  
+    } else {  
+        alert("Incorrect username or password.\nUse admin / admin123 for this demo.");  
+    }  
+});  
+  
+/* LOGOUT */  
+  
+document.getElementById("logoutButton").addEventListener("click", function() {  
+    app.classList.add("hidden");  
+    loginPage.classList.remove("hidden");  
+    document.getElementById("password").value = "";  
+  
+    showToast("You have logged out.");  
+});  
+  
+/* NAVIGATION */  
+  
+document.querySelectorAll("[data-page]").forEach(button => {  
+    button.addEventListener("click", () => {  
+        showPage(button.dataset.page);  
+    });  
+});  
+document.querySelectorAll("[data-goto]").forEach(button => {  
+    button.addEventListener("click", () => {  
+        showPage(button.dataset.goto);  
+    });  
+});  
+  
+document.querySelectorAll(".choose-service").forEach(button => {  
+    button.addEventListener("click", () => {  
+        document.getElementById("certificateType").value = button.dataset.type;  
+        showPage("request");  
+    });  
+});  
+  
+/* FILE UPLOAD AND PREVIEW */  
+  
+document.getElementById("document").addEventListener("change", function() {  
+    const file = this.files[0];  
+    const preview = document.getElementById("documentPreview");  
+    const fileName = document.getElementById("fileName");  
+  
+    preview.classList.add("hidden");  
+    fileName.textContent = "";  
+  
+    if (!file) return;  
+  
+    if (file.size > 5 * 1024 * 1024) {  
+        alert("File is too large. Please select a file no larger than 5 MB.");  
+        this.value = "";  
+        return;  
+    }  
+  
+    fileName.textContent = "Selected file: " + file.name;  
+  
+    if (file.type.startsWith("image/")) {  
+        if (documentURL) URL.revokeObjectURL(documentURL);  
+  
+        documentURL = URL.createObjectURL(file);  
+        preview.src = documentURL;  
+        preview.classList.remove("hidden");  
+    }  
+});  
+  
+/* HTML ESCAPING */  
+  
+function escapeHTML(value) {  
+    return String(value).replace(/[&<>"']/g, character => ({  
+        "&": "&amp;",  
+        "<": "&lt;",  
+        ">": "&gt;",  
+        '"': "&quot;",  
+        "'": "&#39;"  
+    })[character]);  
+}  
+  
+/* SUBMIT REQUEST */  
+  
+document.getElementById("requestForm").addEventListener("submit", function(event) {  
+    event.preventDefault();  
+  
+    const fileInput = document.getElementById("document");  
+    const file = fileInput.files[0];  
+  
+    if (file && file.size > 5 * 1024 * 1024) {  
+        alert("File is too large. Maximum size is 5 MB.");  
+        return;  
+    }  
+  
+    const requestNumber =  
+        "BRG-" + Date.now().toString().slice(-8) +  
+        String(requestCounter++).padStart(2, "0");  
+  
+    const request = {  
+        number: requestNumber,  
+        name: document.getElementById("fullName").value.trim(),  
+        birthDate: document.getElementById("birthDate").value,  
+        address: document.getElementById("address").value.trim(),  
+        contact: document.getElementById("contact").value.trim(),  
+        type: document.getElementById("certificateType").value,  
+        purpose: document.getElementById("purpose").value.trim(),  
+        fileName: file ? file.name : "No file attached",  
+        date: new Date().toLocaleDateString(),  
+        status: "Pending"  
+    };  
+     requests.push(request);  
+  
+    document.getElementById("submissionResult").innerHTML = `  
+        <h3 style="color:#166534; margin-bottom:10px;">Request Submitted!</h3>  
+        <p>Your request has been recorded in this demo.</p>  
+        <p style="margin-top:8px;"><strong>Request Number:</strong> ${escapeHTML(request.number)}</p>  
+        <p style="margin-top:8px;"><strong>Certificate:</strong> ${escapeHTML(request.type)}</p>  
+        <p style="margin-top:8px;"><strong>Status:</strong>  
+            <span class="status pending">Pending</span>  
+        </p>  
+        <p style="margin-top:12px;">Please save your request number to check the result.</p>  
+    `;  
+  
+    document.getElementById("submissionResult").classList.remove("hidden");  
+  
+    this.reset();  
+  
+    document.getElementById("documentPreview").classList.add("hidden");  
+    document.getElementById("fileName").textContent = "";  
+  
+    renderRecords();  
+    updateCounts();  
+  
+    showToast("Request submitted successfully!");  
+    showPage("request");  
+  
+    /* SCHOOL DEMO ONLY:  
+       Simulates approval after five seconds.  
+       This is NOT approval by an actual barangay official. */  
+  
+    setTimeout(() => {  
+        const found = requests.find(item => item.number === requestNumber);  
+  
+        if (found && found.status === "Pending") {  
+            found.status = "Approved";  
+  
+            renderRecords();  
+            updateCounts();  
+  
+            showToast(  
+                "Demo update: Request " + requestNumber +  
+                " is now marked Approved."  
+            );  
+        }  
+    }, 5000);  
+});  
+  
+/* DISPLAY REQUEST RECORDS */  
+  
+function renderRecords() {  
+    const body = document.getElementById("recordsBody");  
+  
+    if (requests.length === 0) {  
+        body.innerHTML =  
+            '<tr><td colspan="5">No requests submitted yet.</td></tr>';  
+        return;  
+    }  
+  
+    body.innerHTML = requests.map(request => {  
+        const statusClass =  
+            request.status === "Approved" ? "approved" : "pending";  
+  
+        return `  
+            <tr>  
+                <td>${escapeHTML(request.number)}</td>  
+                <td>${escapeHTML(request.name)}</td>  
+                <td>${escapeHTML(request.type)}</td>  
+                <td>${escapeHTML(request.date)}</td>  
+                <td>  
+                    <span class="status ${statusClass}">  
+                        ${escapeHTML(request.status)}  
+                    </span>  
+                </td>  
+            </tr>  
+        `;  
+    }).join("");  
+}  
+  
+/* UPDATE DASHBOARD COUNTS */  
+  
+function updateCounts() {  
+    document.getElementById("totalCount").textContent = requests.length;  
+  
+    document.getElementById("pendingCount").textContent =  
+        requests.filter(request => request.status === "Pending").length;  
+  
+    document.getElementById("approvedCount").textContent =  
+        requests.filter(request => request.status === "Approved").length;  
+}  
+  
+/* CHECK REQUEST RESULT */  
+  
+document.getElementById("resultForm").addEventListener("submit", function(event) {  
+    event.preventDefault();  
+  
+    const number = document.getElementById("searchRequest")  
+        .value.trim().toUpperCase();  
+  
+    const request = requests.find(item =>  
+        item.number.toUpperCase() === number  
+    );  
+  
+    const display = document.getElementById("resultDisplay");  
+    display.classList.remove("hidden");  
+  
+    if (!request) {  
+        display.innerHTML = `  
+            <h3 style="color:#991b1b; margin-bottom:10px;">Request Not Found</h3>  
+            <p>Please check your request number and try again.</p>  
+        `;  
+        return;  
+    }  
+  
+    const statusClass =  
+        request.status === "Approved" ? "approved" : "pending";  
+  
+    display.innerHTML = `  
+        <h3 style="color:#166534; margin-bottom:12px;">Request Details</h3>  
+        <p><strong>Request Number:</strong> ${escapeHTML(request.number)}</p>  
+        <p style="margin-top:8px;"><strong>Applicant:</strong> ${escapeHTML(request.name)}</p>  
+        <p style="margin-top:8px;"><strong>Certificate:</strong> ${escapeHTML(request.type)}</p>  
+        <p style="margin-top:8px;"><strong>Date Submitted:</strong> ${escapeHTML(request.date)}</p>  
+        <p style="margin-top:8px;"><strong>Status:</strong>  
+            <span class="status ${statusClass}">${escapeHTML(request.status)}</span>  
+        </p>  
+        <p style="margin-top:12px;">  
+            ${  
+                request.status === "Approved"  
+                ? "This request is marked Approved in the school demo. Contac t your barangay office for the actual certificate."  
+                : "Your request is pending review in this demo."  
+            }  
+        </p>  
+    `;  
+});  
+  
+/* UPLOAD ANNOUNCEMENT IMAGE */  
+  
+document.getElementById("uploadAnnouncement").addEventListener("click", function() {  
+    const file = document.getElementById("announcementFile").files[0];  
+  
+    if (!file) {  
+        alert("Please choose an image first.");  
+        return;  
+    }  
+  
+    if (!file.type.startsWith("image/")) {  
+        alert("Please choose an image file.");  
+        return;  
+    }  
+  
+    if (announcementURL) URL.revokeObjectURL(announcementURL);  
+  
+    announcementURL = URL.createObjectURL(file);  
+        document.getElementById("announcementPreview").src = announcementURL;  
+    document.getElementById("announcementPreview").classList.remove("hidden");  
+  
+    document.getElementById("dashboardAnnouncement").src = announcementURL;  
+    document.getElementById("dashboardAnnouncement").classList.remove("hidden");  
+  
+    document.getElementById("noAnnouncement").classList.add("hidden");  
+  
+    showToast("Announcement image displayed on the dashboard.");  
+});  
+  
+/* INITIALIZE DASHBOARD */  
+  
+updateCounts();  
+renderRecords();  
+</script> </body>  
+</html>  
