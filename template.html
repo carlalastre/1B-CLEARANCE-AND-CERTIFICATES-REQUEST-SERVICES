@@ -3,7 +3,7 @@
 <head>  
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>Barangay Request System</title> <style>  
+<title>Barangay Singko's Request System</title> <style>  
 * {  
     box-sizing: border-box;  
     margin: 0;  
@@ -451,13 +451,13 @@ th {
         </svg>  
 
         <div class="logo-text">  
-            <strong>BARANGAY</strong>  
+            <strong>BARANGAY SINGKO</strong>  
             <strong>SERVICES</strong>  
             <small>CLEARANCE & CERTIFICATES</small>  
         </div>  
     </div>  
 
-    <h1>Barangay Services</h1>  
+    <h1>Barangay Singko Services</h1>  
     <p class="intro">Clearance and Certificate Request System</p>  
 
     <form id="loginForm">  
@@ -475,10 +475,6 @@ th {
 
         <button class="primary full" type="submit">Login</button>  
     </form>  
-
-    <p style="text-align:center; margin-top:18px; font-size:13px;">  
-        Demo account: admin / admin123  
-    </p>  
 </div>
 
 </section> <!-- MAIN APPLICATION --> <div id="app" class="layout hidden"> <aside class="sidebar">  
@@ -507,13 +503,13 @@ th {
         </svg>  
 
         <div class="logo-text">  
-            <strong>BARANGAY</strong>  
+            <strong>BARANGAY SINGKO</strong>  
             <strong>SERVICES</strong>  
             <small>REQUEST SYSTEM</small>  
         </div>  
     </div>  
 
-    <h2>Barangay System</h2>  
+    <h2>Barangay Singko's System</h2>  
     <p class="subtitle">Request Services</p>  
 
     <nav>  
@@ -555,7 +551,7 @@ th {
 
             <div>  
                 <strong>Barangay Clearance and Certificate Request System</strong>  
-                <p>Welcome to Barangay Services</p>  
+                <p>Welcome to Barangay Singko's Services</p>  
             </div>  
         </div>  
     </header>  
@@ -918,14 +914,14 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
     const username = document.getElementById("username").value.trim();  
     const password = document.getElementById("password").value;  
   
-    if (username === "admin" && password === "admin123") {  
+    if (username === "Lemuelmanongsong" && password === "Lemuel123") {  
         loginPage.classList.add("hidden");  
         app.classList.remove("hidden");  
   
         showPage("dashboard");  
-        showToast("Login successful. Welcome to Barangay Services!");  
+        showToast("Login successful. Welcome to Barangay Singko's Services!");  
     } else {  
-        alert("Incorrect username or password.\nUse admin / admin123 for this demo.");  
+        alert("Incorrect username or password.\nUse Lemuelmanongsong / Lemuel123 for this demo.");  
     }  
 });  
   
@@ -1197,5 +1193,6 @@ document.getElementById("uploadAnnouncement").addEventListener("click", function
   
 updateCounts();  
 renderRecords();  
-</script> </body>  
+</script> 
+</body>  
 </html>  
